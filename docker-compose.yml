@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: weather_postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: weather
+    ports:
+      - "5432:5432"
+    volumes:
+      - weather_postgres_data:/var/lib/postgresql/data
+
+  airflow:
+    image: apache/airflow:2.8.4
+    container_name: weather_airflow
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/weather
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - ./dags:/opt/airflow/dags
+    ports:
+      - "8080:8080"
+    command: airflow standalone
+
+volumes:
+  weather_postgres_data:

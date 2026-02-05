@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Airflow
+logs/
+plugins/
+
+# Docker volumes
+weather_postgres_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
